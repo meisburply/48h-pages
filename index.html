@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>48h Pages — a booking page for your shop, live in 48 hours for $250</title>
+<meta name="description" content="One mobile-first booking page for local shops, coaches, and creators. Live in 48 hours, $250 flat. Tap-to-call, tap-to-book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#163300;
+  --lime:#9fe870;
+  --lime-hover:#86d95c;
+  --spruce:#054d28;
+  --linen:#e2f6d5;
+  --fog:#e8ebe6;
+  --paper:#ffffff;
+  --charcoal:#454745;
+  --obsidian:#0e0f0c;
+  --slate:#555855;
+  --pebble:#6f716f;
+  --font:'Inter',system-ui,-apple-system,sans-serif;
+  --shadow-card:rgba(14,15,12,.12) 0 0 0 1px, rgba(0,0,0,.08) 0 6px 20px;
+  --shadow-lift:rgba(0,0,0,.15) 0 10px 32px, rgba(0,0,0,.04) 0 40px 40px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--charcoal);font-family:var(--font);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px;border-radius:4px}
+h2{color:var(--obsidian);font-weight:900;letter-spacing:-.02em;font-size:clamp(32px,5vw,45px);line-height:1.05;text-transform:uppercase;margin:0 0 10px;text-wrap:balance}
+h3{color:var(--obsidian)}
+.sub{max-width:38em;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;border-radius:9999px;padding:13px 26px;font-size:16px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:var(--font)}
+.btn-lime{background:var(--lime);color:var(--forest)}
+.btn-lime:hover{background:var(--lime-hover)}
+.btn-line{background:var(--paper);color:var(--forest);border:1px solid var(--forest)}
+.btn-line:hover{background:var(--linen)}
+.link-u{color:var(--forest);font-weight:600;text-underline-offset:4px;padding:12px 4px;display:inline-block}
+.tag{font-size:12px;font-weight:600;background:var(--linen);color:var(--forest);border-radius:9999px;padding:8px 12px;white-space:nowrap}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--fog)}
+.nav-in{max-width:1200px;margin:0 auto;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 24px}
+.brand{font-weight:900;color:var(--forest);letter-spacing:-.02em;text-decoration:none;font-size:19px;white-space:nowrap}
+.brand span{color:var(--spruce)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font-size:15px;font-weight:500;text-decoration:none;color:var(--charcoal)}
+.nav-links a:hover{color:var(--forest);text-decoration:underline;text-underline-offset:4px}
+.nav-r{display:flex;align-items:center;gap:10px}
+/* hero */
+.hero{text-align:center;padding:76px 0 40px}
+.kick{display:inline-block;background:var(--forest);color:var(--lime);font-size:13px;font-weight:600;border-radius:9999px;padding:8px 16px;margin-bottom:22px}
+h1{font-weight:900;color:var(--obsidian);font-size:clamp(50px,9vw,105px);line-height:.87;letter-spacing:-.03em;margin:0 0 24px;text-wrap:balance;text-transform:uppercase}
+.lede{max-width:36em;margin:0 auto;font-size:20px}
+.lede b{color:var(--obsidian)}
+.cta-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px;flex-wrap:wrap}
+.micro{margin-top:16px;font-size:14px;color:var(--slate)}
+.proof{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+.proof span{border:1px solid var(--fog);border-radius:9999px;padding:10px 16px;font-size:14px;font-weight:600;color:var(--forest);background:var(--paper)}
+.proof b{color:var(--obsidian)}
+/* sections */
+section{padding:64px 0 0}
+.sec-head{max-width:760px;margin-bottom:28px}
+/* demo */
+.seg{display:inline-flex;background:var(--fog);border-radius:9999px;padding:4px;gap:2px;margin-bottom:24px}
+.seg button{border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--charcoal);padding:10px 20px;border-radius:9999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--lime);color:var(--forest);font-weight:600}
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+.demo-notes{display:grid;gap:16px}
+.note{background:var(--fog);border-radius:10px;padding:20px}
+.note h3{margin:0 0 6px;font-size:17px}
+.note p{margin:0;font-size:16px}
+.note b{color:var(--obsidian)}
+.phone{border-radius:28px;box-shadow:var(--shadow-lift);overflow:hidden;background:var(--paper);border:1px solid var(--fog)}
+.phone[hidden]{display:none!important}
+.phone-bar{background:var(--forest);color:#fff;font-size:13px;font-weight:600;padding:12px 18px;display:flex;justify-content:space-between}
+.phone-body{padding:28px 24px 24px;text-align:left}
+.pf-av{width:56px;height:56px;border-radius:50%;background:var(--linen);color:var(--forest);display:grid;place-items:center;font-weight:900;font-size:24px;margin-bottom:14px}
+.pf-name{font-weight:900;color:var(--obsidian);font-size:22px;letter-spacing:-.01em}
+.pf-sub{font-size:14px;color:var(--slate);margin:2px 0 18px}
+.linklist{display:grid;gap:10px}
+.linklist span{display:block;border:1px solid var(--fog);border-radius:9999px;padding:13px 18px;font-size:15px;font-weight:500;text-align:center}
+.demo-cap{font-size:14px;color:var(--slate);margin-top:14px;text-align:center}
+/* after mock */
+.bk-kick{font-size:12px;font-weight:700;color:var(--spruce);text-transform:uppercase;letter-spacing:.06em}
+.bk-h{font-weight:900;color:var(--obsidian);font-size:32px;line-height:1.02;letter-spacing:-.02em;margin:8px 0 10px}
+.bk-p{font-size:15px;margin:0 0 18px}
+.bk-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bk-ctas .btn{padding:11px 20px;font-size:15px}
+.bk-rev{background:var(--linen);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--forest);margin-bottom:18px}
+.bk-rev b{color:var(--forest)}
+.bk-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--fog);font-size:15px}
+.bk-row b{color:var(--obsidian)}
+.bk-row span:last-child{font-weight:700;color:var(--obsidian);white-space:nowrap}
+.bk-hours{font-size:14px;color:var(--slate);margin-top:12px}
+/* included */
+.inc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.inc{border:1px solid var(--fog);border-radius:10px;padding:24px;background:var(--paper)}
+.inc h3{margin:0 0 8px;font-size:18px}
+.inc p{margin:0;font-size:16px}
+.chk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);color:var(--forest);font-weight:900;font-size:15px;margin-bottom:14px}
+/* price / dark */
+.dark{background:var(--forest);border-radius:28px;padding:44px;color:#fff;margin-top:64px}
+.dark h2{color:var(--lime)}
+.dark .sub{color:#fff}
+.price-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;margin-top:28px;align-items:start}
+.bigprice{font-size:64px;font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1}
+.bigprice small{font-size:18px;font-weight:500;color:var(--linen);letter-spacing:0}
+.split{display:grid;gap:10px;margin-top:20px}
+.split div{background:var(--spruce);border-radius:10px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.split b{color:var(--lime);white-space:nowrap}
+.book-card{background:var(--paper);border-radius:14px;padding:28px;color:var(--charcoal);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.book-card .s-no{font-size:12px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.06em}
+.book-card .s-price{font-size:34px;font-weight:900;color:var(--obsidian);line-height:1}
+.book-card p{margin:0;font-size:16px}
+.book-card .btn{width:100%;text-align:center}
+.book-card .bc-fine{font-size:13px;color:var(--slate)}
+.guarantee{background:var(--linen);border-radius:10px;padding:20px 22px;color:var(--forest);margin-top:24px;font-size:16px}
+.guarantee b{color:var(--forest)}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:18px;margin-bottom:16px}
+.step h3{margin:0 0 8px;font-size:19px}
+.step p{margin:0;font-size:16px}
+/* faq */
+.faq{max-width:800px}
+details{border:1px solid var(--fog);border-radius:10px;background:var(--paper);margin-bottom:10px}
+summary{cursor:pointer;padding:20px 22px;font-weight:600;color:var(--obsidian);font-size:17px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-weight:900;color:var(--forest)}
+details[open] summary::after{content:"–"}
+details p{margin:0;padding:0 22px 20px;font-size:16px}
+/* booking */
+.book-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
+form{background:var(--fog);border-radius:28px;padding:32px}
+.field{margin-bottom:16px}
+label{display:block;font-size:14px;font-weight:600;color:var(--obsidian);margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--charcoal);background:var(--paper);border:1px solid var(--pebble);border-radius:10px;padding:13px 16px}
+input:focus,select:focus,textarea:focus{border-color:var(--forest);outline:none;box-shadow:inset 0 0 0 1px var(--forest)}
+textarea{min-height:96px;resize:vertical}
+.form-note{font-size:14px;color:var(--slate);margin:12px 0 0}
+.form-ok{display:none;background:var(--linen);color:var(--forest);border-radius:10px;padding:16px 18px;font-weight:600;margin-top:16px;font-size:15px}
+.side-list{display:grid;gap:16px;margin-top:20px}
+.side-list div{display:flex;gap:12px;font-size:16px}
+.side-list .chk{flex:0 0 auto;margin:2px 0 0}
+footer{margin-top:80px;border-top:1px solid var(--fog);padding:28px 0 48px;font-size:14px;color:var(--slate)}
+/* sticky mobile cta */
+.stickybar{display:none}
+@media(max-width:900px){.demo-grid,.price-grid,.book-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:24px}}
+@media(max-width:700px){
+  .inc-grid{grid-template-columns:1fr}
+  .nav-links,.nav-r .tag{display:none}
+  .hero{padding:48px 0 28px}
+  .dark,form{padding:26px 20px;border-radius:20px}
+  body{padding-bottom:76px}
+  .stickybar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;background:var(--forest);border-radius:9999px;padding:8px 8px 8px 18px;align-items:center;justify-content:space-between;gap:10px;color:#fff;box-shadow:var(--shadow-lift);opacity:0;transform:translateY(calc(100% + 24px));transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+  body.bar-on .stickybar{opacity:1;transform:none;pointer-events:auto}
+  .stickybar .sb-t{font-size:14px;font-weight:600;line-height:1.3}
+  .stickybar .sb-t b{color:var(--lime)}
+  .stickybar a{background:var(--lime);color:var(--forest);font-weight:700;font-size:15px;text-decoration:none;border-radius:9999px;padding:11px 18px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stickybar{transition:none}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="nav-in">
+<a class="brand" href="#top">48h <span>Pages</span></a>
+<nav class="nav-links" aria-label="Page">
+<a href="#example">Example</a><a href="#included">What's included</a><a href="#faq">FAQ</a>
+</nav>
+<div class="nav-r"><span class="tag">Now booking · 48h delivery</span><a class="btn btn-line" href="#book" style="padding:10px 20px">Book — $125 to start</a></div>
+</div></div>
+
+<div class="wrap" id="top">
+<header class="hero">
+<div class="kick">Now booking · $250 flat · live in 48h</div>
+<h1>More bookings. Less DM chaos.</h1>
+<p class="lede">One mobile-first page for your shop — design, copy polish, and tap-to-call / tap-to-book — <b>live in 48 hours for $250 flat.</b> Half to start, half when it's live.</p>
+<div class="cta-row">
+<a class="btn btn-lime" href="#book">Start your page</a>
+<a class="link-u" href="#example">See the example first</a>
+</div>
+<p class="micro">No calls needed · No WordPress · One revision round included</p>
+<div class="proof" aria-label="Offer facts">
+<span><b>48h</b> to preview</span><span><b>$250</b> flat, nothing monthly</span><span><b>1</b> revision round</span><span><b>$50 off</b> if we're late</span>
+</div>
+</header>
+
+<section id="example">
+<div class="sec-head">
+<h2>See what you actually get</h2>
+<p class="sub">This fictional bakery page was built the same way yours will be. Toggle between how customers find you today and how they will after.</p>
+</div>
+<div style="text-align:center">
+<div class="seg" role="group" aria-label="Example view">
+<button type="button" id="btn-before" aria-pressed="false" onclick="showDemo('before')">Today — link in bio</button>
+<button type="button" id="btn-after" aria-pressed="true" onclick="showDemo('after')">After — your page</button>
+</div>
+</div>
+<div class="demo-grid">
+<div>
+<div class="phone" id="demo-before" hidden>
+<div class="phone-bar"><span>instagram.com</span><span>@crumbandco</span></div>
+<div class="phone-body">
+<div class="pf-av" aria-hidden="true">C</div>
+<div class="pf-name">Crumb &amp; Co.</div>
+<p class="pf-sub">Bakery · DM to order · Menu in highlights</p>
+<div class="linklist">
+<span>Menu (PDF)</span><span>DM to order</span><span>Opening hours (photo)</span><span>Where are we? (DM us)</span>
+</div>
+</div>
+</div>
+<div class="phone" id="demo-after">
+<div class="phone-bar"><span>crumbandco.shop</span><span>Open today</span></div>
+<div class="phone-body">
+<div class="bk-kick">Crumb &amp; Co. Bakery</div>
+<div class="bk-h">Fresh bread, ordered before you wake up.</div>
+<p class="bk-p">Sourdough and pastries for pickup. Order by 9pm, collect by 9am — no DM tag required.</p>
+<div class="bk-ctas">
+<a class="btn btn-lime" href="#book">Order for pickup</a>
+<a class="btn btn-line" href="#book">Call us</a>
+</div>
+<div class="bk-rev"><b>★★★★★</b> “Best sourdough in town — ordered at 10pm, warm bread by 8am.” — Maya R.</div>
+<div class="bk-row"><span><b>Country sourdough</b> · 800g</span><span>$12</span></div>
+<div class="bk-row"><span><b>Butter croissant</b></span><span>$5</span></div>
+<div class="bk-row"><span><b>Cinnamon bun</b></span><span>$6</span></div>
+<p class="bk-hours">Tue–Sat · 8am–3pm · 14 Market Lane · Free pickup, no account needed</p>
+</div>
+</div>
+<p class="demo-cap" id="demo-cap">Fictional example — your business, your photos, your prices, same structure.</p>
+</div>
+<div class="demo-notes">
+<div class="note"><h3>Customers stop getting lost</h3><p>Today it's a PDF, a DM thread, and a photo of your hours. After, <b>prices, times, and one big order button</b> are on one screen.</p></div>
+<div class="note"><h3>Built for the phone in their hand</h3><p>Most customers land from Instagram. Your page loads fast, fits one thumb, and puts <b>call</b> and <b>book</b> first — not your backstory.</p></div>
+<div class="note"><h3>You keep everything</h3><p>Your domain, your photos, your copy. <b>No monthly fee and nothing held hostage</b> — the page stays yours.</p></div>
+</div>
+</div>
+</section>
+
+<section id="included">
+<div class="sec-head">
+<h2>What's included for $250</h2>
+<p class="sub">One page, done properly. No upsell maze, no hourly billing.</p>
+</div>
+<div class="inc-grid">
+<div class="inc"><span class="chk" aria-hidden="true">✓</span><h3>Design + copy polish</h3><p>A clean, mobile-first page in your colours, with your headline and wording tightened up so it sells without sounding like an ad.</p></div>
+<div class="inc"><span class="chk" aria-hidden="true">✓</span><h3>Booking hooked up</h3><p>Tap-to-call, tap-to-book, and your Stripe / Square / Calendly / WhatsApp link wired into the main button — whichever you already use.</p></div>
+<div class="inc"><span class="chk" aria-hidden="true">✓</span><h3>Your domain or a free link</h3><p>Point your existing domain at it, or launch on a free link today and move it later. Either way it goes live in 48 hours.</p></div>
+<div class="inc"><span class="chk" aria-hidden="true">✓</span><h3>One revision round</h3><p>See a full preview before you pay the balance. Tell us what to change — wording, photos, button — and we ship the revised version.</p></div>
+</div>
+</section>
+
+<div class="dark" id="price">
+<h2>$250 flat. Half now, half on launch.</h2>
+<p class="sub">No hourly meter, no retainer, no monthly fee. The price you see is the price.</p>
+<div class="price-grid">
+<div>
+<div class="bigprice">$250 <small>total</small></div>
+<div class="split">
+<div><span>Today, to book your build</span><b>$125</b></div>
+<div><span>On launch, when you're live</span><b>$125</b></div>
+<div><span>After that, monthly</span><b>$0</b></div>
+</div>
+<div class="guarantee"><b>Our promise:</b> preview within 48 hours of your photos + deposit, or <b>$50 off</b>. If the first draft misses your brief, we rework it once free before launch.</div>
+</div>
+<div class="book-card">
+<div class="s-no">Now booking</div>
+<div class="s-price">$250 flat</div>
+<p>Half to start, half on launch. No waitlist and no cap — builds start in deposit order, and your deposit link arrives the same day.</p>
+<a class="btn btn-lime" href="#book">Start with the $125 deposit</a>
+<p class="bc-fine">48h preview from photos + deposit · $50 off if we're late · one revision round</p>
+</div>
+</div>
+</div>
+
+<section id="how">
+<div class="sec-head"><h2>Live in three steps</h2></div>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Tell us about your shop</h3><p>Two minutes in the form below: what you sell, your prices, and 3 photos. Rough is fine — we polish the words.</p></div>
+<div class="step"><div class="n">2</div><h3>$125 starts your build</h3><p>We email your deposit link the same day. Your 48-hour clock starts when we have your photos and deposit.</p></div>
+<div class="step"><div class="n">3</div><h3>Preview, pay, launch</h3><p>You get a full preview within 48 hours. Pay the $125 balance, pick your domain or free link, and you're live.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<div class="sec-head"><h2>Straight answers</h2></div>
+<div class="faq">
+<details><summary>I don't have good photos or written copy yet</summary><p>Send what you have — phone photos and rough notes are enough. Copy polish is included, and we'll tell you exactly which 3 photos will work.</p></details>
+<details><summary>What if I don't like the first draft?</summary><p>You get one revision round after the preview, plus one free rework if the draft misses your brief entirely. You only pay the balance when you're happy to launch.</p></details>
+<details><summary>How do bookings and payments work?</summary><p>Your main button goes to whatever you already use — Stripe, Square, Calendly, or WhatsApp. Customers pay you directly; we never take a cut.</p></details>
+<details><summary>Do I own the page and domain?</summary><p>Yes. Your name on the domain, your content, your page. There's no monthly fee and nothing to renew with us.</p></details>
+<details><summary>What if you miss the 48 hours?</summary><p>$50 off, automatically, and you still get your free rework round. The clock starts when we receive your photos and deposit.</p></details>
+</div>
+</section>
+
+<section id="book">
+<div class="book-grid">
+<div>
+<div class="sec-head" style="margin-bottom:0"><h2>Start your page</h2><p class="sub">Fill this in and we'll email your $125 deposit link the same day. Takes two minutes.</p></div>
+<div class="side-list">
+<div><span class="chk" aria-hidden="true">✓</span><span><b>Preview in 48 hours</b> from photos + deposit — or $50 off.</span></div>
+<div><span class="chk" aria-hidden="true">✓</span><span><b>One revision round</b> included before launch.</span></div>
+<div><span class="chk" aria-hidden="true">✓</span><span><b>$125 today, $125 on launch.</b> $250 total, $0 monthly.</span></div>
+</div>
+</div>
+<form id="book-form">
+<div class="field"><label for="f-biz">Business name *</label><input id="f-biz" required placeholder="e.g. Crumb &amp; Co. Bakery"></div>
+<div class="field"><label for="f-type">What kind of business?</label>
+<select id="f-type"><option>Barber / salon</option><option>Café / bakery / food</option><option>PT / coach / studio</option><option>Cleaner / trades / home services</option><option>Tattoo / beauty / nails</option><option>Other local business</option></select></div>
+<div class="field"><label for="f-email">Best email for your deposit link *</label><input id="f-email" type="email" required placeholder="you@yourshop.com"></div>
+<div class="field"><label for="f-need">Main button should…</label>
+<select id="f-need"><option>Take bookings (tap-to-book)</option><option>Take calls (tap-to-call)</option><option>Take orders / payments</option><option>Send people to WhatsApp</option></select></div>
+<div class="field"><label for="f-msg">Anything we should know? (optional)</label><textarea id="f-msg" placeholder="Prices, hours, town, links you already use…"></textarea></div>
+<button class="btn btn-lime" type="submit" style="width:100%">Send + get my deposit link</button>
+<p class="form-note" id="form-note">This opens your email app with everything filled in — just press send.</p>
+<div class="form-ok" id="form-ok" role="status">Opening your email app — press send there to book your build. We'll reply with your $125 deposit link.</div>
+</form>
+</div>
+</section>
+
+<footer>48h Pages · A booking page for local shops, live in 48 hours for $250 flat. Questions? Use the form above and we'll reply by email.</footer>
+</div>
+
+<div class="stickybar" aria-label="Book quickly">
+<span class="sb-t"><b>Now booking</b> · $250 flat<br>live preview in 48h</span>
+<a href="#book">Start — $125</a>
+</div>
+
+<script>
+function showDemo(which){
+  var before = which === 'before';
+  document.getElementById('demo-before').hidden = !before;
+  document.getElementById('demo-after').hidden = before;
+  document.getElementById('btn-before').setAttribute('aria-pressed', String(before));
+  document.getElementById('btn-after').setAttribute('aria-pressed', String(!before));
+  document.getElementById('demo-cap').textContent = before
+    ? 'Today: a PDF menu and “DM to order.” Every order is a conversation that can get buried.'
+    : 'Fictional example — your business, your photos, your prices, same structure.';
+}
+(function(){
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  if (!('IntersectionObserver' in window)) { document.body.classList.add('bar-on'); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ document.body.classList.toggle('bar-on', !en.isIntersecting); });
+  }, {threshold: 0});
+  io.observe(hero);
+})();
+document.getElementById('book-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var biz = document.getElementById('f-biz').value.trim();
+  var type = document.getElementById('f-type').value;
+  var email = document.getElementById('f-email').value.trim();
+  var need = document.getElementById('f-need').value;
+  var msg = document.getElementById('f-msg').value.trim();
+  var subject = encodeURIComponent('Book my 48h page — ' + biz);
+  var body = encodeURIComponent(
+    'Hi 48h Pages,\n\nI want to book a page ($250 flat: $125 to start, $125 on launch).\n\n' +
+    'Business: ' + biz + '\nType: ' + type + '\nReply email: ' + email + '\nMain button: ' + need + '\n' +
+    (msg ? '\nNotes: ' + msg + '\n' : '\n') +
+    '\nPlease send my $125 deposit link. I\'ll send photos next.\n\nThanks!'
+  );
+  document.getElementById('form-ok').style.display = 'block';
+  window.location.href = 'mailto:jonathanfschan@gmail.com?subject=' + subject + '&body=' + body;
+});
+</script>
+</body>
+</html>
